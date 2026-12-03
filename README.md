@@ -30,17 +30,17 @@ Este documento reúne a pesquisa, a análise e a proposta para o Centro Intelige
 
 ## 2. Problema e contexto do desafio
 
-A Motiva administra 4.698 km de rodovias em 7 estados brasileiros, por meio de 12 concessionárias, e mantém 3.356 câmeras de monitoramento [1][2]. A operação dessas rodovias depende de equipamentos tecnológicos instalados ao longo da pista: câmeras de circuito fechado de televisão (CFTV), painéis de mensagens variáveis (PMV), sistemas de análise de tráfego (SAT), estações meteorológicas (SCA) e telefones de emergência (Callbox).
+A Motiva administra 4.698 km de rodovias em 7 estados brasileiros, por meio de 12 concessionárias, e mantém 3.356 câmeras de monitoramento [1]. A operação dessas rodovias depende de equipamentos tecnológicos instalados ao longo da pista: câmeras de circuito fechado de televisão (CFTV), painéis de mensagens variáveis (PMV), sistemas de análise de tráfego (SAT), estações meteorológicas (SCA) e telefones de emergência (Callbox).
 
 Esses equipamentos geram continuamente leituras, alarmes e registros de manutenção. O problema apresentado no desafio é que essas informações ficam distribuídas em sistemas e planilhas diferentes, o que dificulta identificar quais equipamentos precisam de atenção e em que ordem devem ser atendidos. A quantidade de alarmes, isoladamente, não responde a essa pergunta: um equipamento com vários alarmes pode não representar risco imediato, enquanto outro, aparentemente estável, pode estar em degradação em um ponto crítico da rodovia.
 
 A pergunta central do Challenge é como transformar dados de condição de ativos rodoviários em decisões de manutenção preditiva, rastreáveis e orientadas por risco.
 
-A pesquisa mostrou que o monitoramento desses equipamentos já é uma prática do grupo. Em 2023, o grupo apresentou um caso de uso em que acompanhava SAT, PMV, Callbox e CFTV com uma ferramenta de monitoramento em rede, desde 2019 [31]. Por isso, a proposta não trata o monitoramento como ponto de partida inexistente. Ela se concentra na etapa seguinte ao monitoramento: um índice único de saúde por equipamento e uma regra clara que combine a condição do equipamento com a importância do local onde ele está instalado. A documentação pública consultada não permite afirmar como essa etapa é realizada hoje nas concessionárias do grupo.
+A pesquisa mostrou que o monitoramento desses equipamentos já é uma prática do grupo. Em 2023, o grupo apresentou um caso de uso em que acompanhava SAT, PMV, Callbox e CFTV com uma ferramenta de monitoramento em rede, desde 2019 [17]. Por isso, a proposta não trata o monitoramento como ponto de partida inexistente. Ela se concentra na etapa seguinte ao monitoramento: um índice único de saúde por equipamento e uma regra clara que combine a condição do equipamento com a importância do local onde ele está instalado. A documentação pública consultada não permite afirmar como essa etapa é realizada hoje nas concessionárias do grupo.
 
 O CMA proposto reúne os dados em uma base única, calcula um índice de saúde de 0 a 100 para cada equipamento, estima a tendência de degradação e recomenda uma ação de manutenção, com a justificativa registrada.
 
-O cenário de exemplo utilizado em todo o documento é um trecho simulado da Rodovia Presidente Castello Branco (SP-280), entre o km 205 e o km 237. A SP-280, do km 129,6 ao km 315, é operada pela SPVias, empresa do grupo Motiva [3]. Todos os valores de equipamentos apresentados são simulados.
+O cenário de exemplo utilizado em todo o documento é um trecho simulado da Rodovia Presidente Castello Branco (SP-280), entre o km 205 e o km 237. A SP-280, do km 129,6 ao km 315, é operada pela SPVias, empresa do grupo Motiva [2]. Todos os valores de equipamentos apresentados são simulados.
 
 ## 3. Resultados das três frentes de pesquisa
 
@@ -52,13 +52,13 @@ Opções de aprofundamento desenvolvidas: **A (análise de equipamentos rodoviá
 
 | Equipamento | Função | Contribuição para a segurança e para a continuidade do serviço |
 |---|---|---|
-| CFTV | Monitoramento visual da rodovia, das vias marginais e das edificações | Permite confirmar ocorrências e acionar o atendimento. É também o meio usado para conferir o funcionamento de outros equipamentos [11][12] |
+| CFTV | Monitoramento visual da rodovia, das vias marginais e das edificações | Permite confirmar ocorrências e acionar o atendimento. É também o meio usado para conferir o funcionamento de outros equipamentos [5] |
 | PMV | Exibição de mensagens ao usuário em tempo real | Avisa sobre acidentes, obras e condições da pista antes do ponto de decisão do motorista |
 | SAT | Contagem de veículos, velocidade e classificação por faixa | Fornece os dados de fluxo usados na operação e em relatórios exigidos pelo contrato de concessão |
-| Estação meteorológica (SCA) | Medição de chuva, vento, temperatura, umidade e visibilidade | Sustenta decisões de operação em caso de neblina ou chuva intensa [48] |
-| Callbox | Comunicação por voz entre o usuário e o centro de controle | Permite solicitar socorro em trechos sem cobertura de telefonia celular [49] |
+| Estação meteorológica (SCA) | Medição de chuva, vento, temperatura, umidade e visibilidade | Sustenta decisões de operação em caso de neblina ou chuva intensa [26] |
+| Callbox | Comunicação por voz entre o usuário e o centro de controle | Permite solicitar socorro em trechos sem cobertura de telefonia celular |
 
-Os contratos de concessão detalham requisitos para esses sistemas. Como exemplo de exigência regulatória federal, o Programa de Exploração da Rodovia (PER) da BR-040/GO/MG determina cobertura de CFTV de pelo menos 70% do trecho, PMV em tecnologia LED legível a 300 m a 80 km/h e SAT com medição em todas as faixas, 24 horas por dia [5]. Em São Paulo, a agência reguladora descreve o Callbox como equipamento instalado usualmente a cada quilômetro [10].
+Os contratos de concessão detalham requisitos para esses sistemas. Como exemplo de exigência regulatória federal, o Programa de Exploração da Rodovia (PER) da BR-040/GO/MG determina cobertura de CFTV de pelo menos 70% do trecho, PMV em tecnologia LED legível a 300 m a 80 km/h e SAT com medição em todas as faixas, 24 horas por dia [3].
 
 #### 3.1.2 Falhas, sinais e impactos da indisponibilidade
 
@@ -70,9 +70,7 @@ Os contratos de concessão detalham requisitos para esses sistemas. Como exemplo
 | Estação meteorológica | Sensor sujo ou descalibrado, falha de alimentação | Leitura constante, valor fora da faixa esperada, diferença em relação a estações vizinhas | Decisões de operação tomadas sem dado confiável |
 | Callbox | Aparelho mudo, ruído, bateria fraca, furto de componentes | Resultado do teste periódico, estado da comunicação, tensão da bateria | O usuário fica sem meio de pedir socorro |
 
-No SAT com sensor instalado no pavimento, o início da falha costuma aparecer como funcionamento intermitente [18]. No Callbox, a fiscalização paulista classifica as falhas de teste em seis causas, entre elas aparelho mudo, ruído e áudio baixo [14].
-
-Além do impacto na segurança, a indisponibilidade tem impacto contratual. O PER da BR-040/GO/MG, usado aqui como exemplo, apresenta dois tipos de limite, conforme o sistema: o período máximo em que um equipamento pode ficar parado e o desempenho mínimo mensal do sistema, calculado pela divisão das horas efetivas de operação pelas horas previstas [5].
+Além do impacto na segurança, a indisponibilidade tem impacto contratual. O PER da BR-040/GO/MG, usado aqui como exemplo, apresenta dois tipos de limite, conforme o sistema: o período máximo em que um equipamento pode ficar parado e o desempenho mínimo mensal do sistema, calculado pela divisão das horas efetivas de operação pelas horas previstas [3].
 
 | Sistema | Parada máxima em trecho crítico | Parada máxima nos demais trechos | Desempenho mínimo mensal |
 |---|---|---|---|
@@ -82,11 +80,11 @@ Além do impacto na segurança, a indisponibilidade tem impacto contratual. O PE
 | SAT | 72 h | 72 h | 97% |
 | Monitoramento meteorológico | 72 h | 72 h | 97% |
 
-A disponibilidade é auditada todo mês por um verificador independente, em relatório entregue à agência reguladora [8]. Essa rodovia é operada pela concessionária Via Cristais, e não pela Motiva [6]. A tabela foi mantida porque é o documento público mais completo encontrado com limites numéricos por tipo de equipamento, e porque mostra uma ideia aproveitada na proposta: o próprio regulador trata o mesmo equipamento com prazos diferentes conforme a importância do trecho. Os valores de cada contrato da Motiva podem ser diferentes.
+Essa rodovia é operada pela concessionária Via Cristais, e não pela Motiva [4]. A tabela foi mantida porque é o documento público mais completo encontrado com limites numéricos por tipo de equipamento, e porque mostra uma ideia aproveitada na proposta: o próprio regulador trata o mesmo equipamento com prazos diferentes conforme a importância do trecho. Os valores de cada contrato da Motiva podem ser diferentes.
 
 #### 3.1.3 Manutenção corretiva, preventiva e preditiva
 
-A norma ABNT NBR 5462, nos itens 2.8.7 a 2.8.9, define a manutenção corretiva como aquela efetuada após a ocorrência de uma pane, a preventiva como aquela efetuada em intervalos predeterminados para reduzir a probabilidade de falha, e a preditiva como aquela baseada na aplicação sistemática de técnicas de análise e supervisão [15].
+A norma ABNT NBR 5462, nos itens 2.8.7 a 2.8.9, define a manutenção corretiva como aquela efetuada após a ocorrência de uma pane, a preventiva como aquela efetuada em intervalos predeterminados para reduzir a probabilidade de falha, e a preditiva como aquela baseada na aplicação sistemática de técnicas de análise e supervisão [7].
 
 | Critério | Corretiva | Preventiva | Preditiva |
 |---|---|---|---|
@@ -95,9 +93,9 @@ A norma ABNT NBR 5462, nos itens 2.8.7 a 2.8.9, define a manutenção corretiva 
 | Limitação | Parada inesperada | Troca de peças ainda em bom estado | Exige dados e análise |
 | Exemplo em rodovia | Trocar a fonte de um PMV apagado | Limpar a lente das câmeras a cada seis meses | Trocar a bateria de um Callbox quando a tensão indica queda contínua |
 
-A comparação de custos da tabela segue um levantamento da literatura de manutenção preditiva e vale como regra geral, pois o resultado depende do equipamento e da consequência da falha. O mesmo levantamento aponta a manutenção corretiva como inadequada quando a falha gera risco de segurança ou quando o equipamento precisa funcionar 24 horas por dia [16]. Essas duas condições descrevem os equipamentos de rodovia.
+A comparação de custos da tabela segue um levantamento da literatura de manutenção preditiva e vale como regra geral, pois o resultado depende do equipamento e da consequência da falha. O mesmo levantamento aponta a manutenção corretiva como inadequada quando a falha gera risco de segurança ou quando o equipamento precisa funcionar 24 horas por dia [8]. Essas duas condições descrevem os equipamentos de rodovia.
 
-Acompanhar a condição de forma contínua permite agir antes da falha, concentrar a equipe de campo onde há necessidade real, reduzir o tempo em que o equipamento fica parado e registrar o histórico que sustenta as decisões. Um guia do órgão rodoviário federal dos Estados Unidos observa que a falha de um equipamento costuma ser percebida no momento em que ele é necessário, que é o pior momento para descobri-la [17].
+Acompanhar a condição de forma contínua permite agir antes da falha, concentrar a equipe de campo onde há necessidade real, reduzir o tempo em que o equipamento fica parado e registrar o histórico que sustenta as decisões. Um guia do órgão rodoviário federal dos Estados Unidos observa que a falha de um equipamento costuma ser percebida no momento em que ele é necessário, que é o pior momento para descobri-la [9].
 
 #### 3.1.4 Aprofundamento A: análise de equipamentos rodoviários
 
@@ -105,29 +103,29 @@ Foram analisados em detalhe o PMV, o CFTV e a estação meteorológica. A escolh
 
 **Painel de mensagens variáveis (PMV)**
 
-- **Função e partes.** Informa o usuário em tempo real, com mensagens enviadas pelo centro de controle. Em abril de 2026, a Motiva Sorocabana colocou em operação cinco novos painéis, operados a partir do centro de controle [4]. É formado por módulos de LED, fontes de alimentação redundantes, controlador, sensores de luz e de temperatura, ventiladores e proteção contra surtos elétricos [23].
-- **Principais problemas.** Pontos de LED apagados, baixa luminosidade e painel sem comunicação são as falhas registradas na fiscalização [12]. O acúmulo de sujeira nos filtros e a perda gradual de pontos são degradações lentas. A queda de uma das fontes redundantes é um aviso antecipado, porque o painel continua funcionando [23].
-- **Dados que podem ser monitorados.** O próprio painel informa erro de comunicação, erro de alimentação, quantidade de pontos com falha, temperatura, falha de ventilador e porta aberta [21]. O manual de um fabricante indica limites práticos, como a falha de ventilador abaixo de 1.000 rotações por minuto [23].
-- **Consequências da falha.** O usuário deixa de receber o alerta antes do ponto de decisão. Uma mensagem com caracteres faltando pode mudar de sentido [11].
+- **Função e partes.** Informa o usuário em tempo real, com mensagens enviadas pelo centro de controle. É formado por módulos de LED, fontes de alimentação redundantes, controlador, sensores de luz e de temperatura, ventiladores e proteção contra surtos elétricos [11].
+- **Principais problemas.** Pontos de LED apagados, baixa luminosidade e painel sem comunicação são as falhas registradas na fiscalização [5]. O acúmulo de sujeira nos filtros e a perda gradual de pontos são degradações lentas. A queda de uma das fontes redundantes é um aviso antecipado, porque o painel continua funcionando [11].
+- **Dados que podem ser monitorados.** O próprio painel informa erro de comunicação, erro de alimentação, quantidade de pontos com falha, temperatura, falha de ventilador e porta aberta [10]. O manual de um fabricante indica limites práticos, como a falha de ventilador abaixo de 1.000 rotações por minuto [11].
+- **Consequências da falha.** O usuário deixa de receber o alerta antes do ponto de decisão. Uma mensagem com caracteres faltando pode mudar de sentido.
 
 **Câmeras de monitoramento (CFTV)**
 
-- **Função e partes.** Permite ao operador ver a pista e confirmar ocorrências. É formado por câmera, caixa de proteção, mecanismo de movimentação, enlace de comunicação e alimentação elétrica [17].
-- **Principais problemas.** Um estudo de caso em áreas rurais concluiu que os problemas mais comuns em equipamentos de campo estão ligados a energia e a comunicação, e não à falha de componentes [27]. Na imagem, um fabricante descreve quatro degradações que podem ser detectadas automaticamente: imagem bloqueada, redirecionada, borrada e escura [24].
-- **Dados que podem ser monitorados.** Estado da comunicação, presença e qualidade da imagem, alertas de degradação da imagem e temperatura interna. A pressão da caixa, o estado do limpador e a corrosão dependem de inspeção em campo [17].
-- **Consequências da falha.** Sem a imagem, o operador não confirma a ocorrência. Em São Paulo, a falha de uma câmera com detecção automática de incidentes obriga a concessionária a enviar um veículo de inspeção em até 30 minutos [9]. Como a câmera também é usada para conferir o PMV e a estação meteorológica [12][13], a falha de uma câmera reduz a capacidade de verificar outros equipamentos.
+- **Função e partes.** Permite ao operador ver a pista e confirmar ocorrências. É formado por câmera, caixa de proteção, mecanismo de movimentação, enlace de comunicação e alimentação elétrica [9].
+- **Principais problemas.** Um estudo de caso em áreas rurais concluiu que os problemas mais comuns em equipamentos de campo estão ligados a energia e a comunicação, e não à falha de componentes [14]. Na imagem, um fabricante descreve quatro degradações que podem ser detectadas automaticamente: imagem bloqueada, redirecionada, borrada e escura [12].
+- **Dados que podem ser monitorados.** Estado da comunicação, presença e qualidade da imagem, alertas de degradação da imagem e temperatura interna. A pressão da caixa, o estado do limpador e a corrosão dependem de inspeção em campo [9].
+- **Consequências da falha.** Sem a imagem, o operador não confirma a ocorrência. Como a câmera também é usada para conferir o PMV e a estação meteorológica [5][6], a falha de uma câmera reduz a capacidade de verificar outros equipamentos.
 
 **Estação meteorológica (SCA)**
 
-- **Função e partes.** Mede vento, umidade, chuva, temperatura e visibilidade [13]. É formada por sensores, unidade de processamento, alimentação e comunicação.
-- **Principais problemas.** O manual de um sensor de visibilidade alerta que lentes sujas fazem o equipamento informar visibilidade maior que a real [25]. Trata-se de uma falha gradual e perigosa, porque o equipamento continua enviando dados, com aparência de normalidade, enquanto esconde a neblina. Sensores de umidade e partes móveis do medidor de vento têm troca prevista a cada 1 a 3 anos [26].
-- **Dados que podem ser monitorados.** A estação informa porta aberta, carga da bateria em percentual e tensão da rede [22]. O sensor de visibilidade informa o nível de sujeira das lentes [25]. A comparação com estações vizinhas ajuda a identificar leituras suspeitas.
-- **Consequências da falha.** Em São Paulo, no Sistema Anchieta-Imigrantes, visibilidade abaixo de 100 m aciona a operação em comboio. Na Rodovia dos Tamoios, chuva acima de 100 mm pode levar à interdição [48]. Um dado errado para o lado otimista é mais grave que a ausência de dado.
+- **Função e partes.** Mede vento, umidade, chuva, temperatura e visibilidade [6]. É formada por sensores, unidade de processamento, alimentação e comunicação.
+- **Principais problemas.** O manual de um sensor de visibilidade alerta que lentes sujas fazem o equipamento informar visibilidade maior que a real [13]. Trata-se de uma falha gradual e perigosa, porque o equipamento continua enviando dados, com aparência de normalidade, enquanto esconde a neblina.
+- **Dados que podem ser monitorados.** O sensor de visibilidade informa o nível de sujeira das lentes [13]. A comparação com estações vizinhas ajuda a identificar leituras suspeitas.
+- **Consequências da falha.** Em São Paulo, no Sistema Anchieta-Imigrantes, visibilidade abaixo de 100 m aciona a operação em comboio. Na Rodovia dos Tamoios, chuva acima de 100 mm pode levar à interdição [26]. Um dado errado para o lado otimista é mais grave que a ausência de dado.
 
 **O que a análise dos três equipamentos indica**
 
 - As variáveis não têm o mesmo valor para a manutenção. O percentual de pontos com falha, a temperatura interna, a sujeira da lente e a carga da bateria mudam antes da parada. O tempo sem comunicação e a ausência de imagem apenas confirmam que a parada já ocorreu, quando o prazo contratual já está em contagem. Por isso, o índice de saúde proposto na seção 4 inclui uma nota de tendência, que observa as variáveis do primeiro grupo.
-- Energia e comunicação são causas de falha comuns a todos os equipamentos [19][27]. O cadastro proposto registra esses dados para qualquer tipo de equipamento.
+- Energia e comunicação são causas de falha comuns a todos os equipamentos [14]. O cadastro proposto registra esses dados para qualquer tipo de equipamento.
 - A falha silenciosa merece mais atenção. PMV e CFTV falham à vista do operador. Callbox e estação meteorológica podem falhar sem que ninguém perceba. Esse é um dos motivos pelos quais a proposta trata a falta de dado recente como um estado próprio, e não como funcionamento normal.
 
 #### 3.1.5 Aprofundamento B: pesquisa de soluções existentes
@@ -136,11 +134,11 @@ Foram analisadas três soluções de categorias diferentes, para que a comparaç
 
 | Solução | Categoria | Funcionalidades | Indicadores | Vantagens | Limitações para o problema da Motiva |
 |---|---|---|---|---|---|
-| IBM Maximo | Gestão de ativos de grande porte | Cadastro de ativos, ordens de serviço, manutenção preventiva, leitura de sensores e pontuações por ativo | Pontuação de saúde em percentual, criticidade de 1 a 5 e risco [28] | Já calcula saúde, criticidade e risco por ativo e reúne leituras e ordens de serviço no mesmo produto | A criticidade é a prioridade cadastrada do ativo, e não a importância do trecho da rodovia. É um produto pago, por assinatura [29] |
-| Zabbix | Monitoramento de equipamentos em rede | Coleta de dados, limites de alerta, notificações, painéis e mapa | Disponibilidade medida em relação a uma meta [30] | Gratuito e de código aberto. Já utilizado em rodovias brasileiras [31][32] | Não gerencia a manutenção, não calcula índice de saúde e não ordena por impacto no trecho |
-| Fracttal One | Gestão de manutenção | Ordens de serviço, planos preventivos, aplicativo de campo e painéis | Tempo médio entre falhas, tempo médio de reparo e disponibilidade [33] | Indicadores bem documentados pelo fabricante | Não foram encontradas menções a índice de saúde nem a priorização por importância do local |
+| IBM Maximo | Gestão de ativos de grande porte | Cadastro de ativos, ordens de serviço, manutenção preventiva, leitura de sensores e pontuações por ativo | Pontuação de saúde em percentual, criticidade de 1 a 5 e risco [15] | Já calcula saúde, criticidade e risco por ativo e reúne leituras e ordens de serviço no mesmo produto | A criticidade é a prioridade cadastrada do ativo, e não a importância do trecho da rodovia. |
+| Zabbix | Monitoramento de equipamentos em rede | Coleta de dados, limites de alerta, notificações, painéis e mapa | Disponibilidade medida em relação a uma meta [16] | Gratuito e de código aberto. Já utilizado em rodovias brasileiras [17] | Não gerencia a manutenção, não calcula índice de saúde e não ordena por impacto no trecho |
+| Fracttal One | Gestão de manutenção | Ordens de serviço, planos preventivos, aplicativo de campo e painéis | Tempo médio entre falhas, tempo médio de reparo e disponibilidade [18] | Indicadores bem documentados pelo fabricante | Não foram encontradas menções a índice de saúde nem a priorização por importância do local |
 
-A fórmula de risco do IBM Maximo é pública: risco = ((100 − saúde) / 100) × criticidade [28]. Ela mostra que a ideia de combinar a saúde do equipamento com uma medida de importância já existe no mercado.
+A fórmula de risco do IBM Maximo é pública: risco = ((100 − saúde) / 100) × criticidade [15]. Ela mostra que a ideia de combinar a saúde do equipamento com uma medida de importância já existe no mercado.
 
 As limitações indicadas na tabela foram identificadas a partir da documentação pública de cada solução. A ausência de um recurso na documentação aberta não comprova que ele não exista.
 
@@ -179,8 +177,6 @@ O cadastro guarda o que muda pouco. O histórico guarda o que acontece com o equ
 
 O código do equipamento segue o padrão `TIPO-RODOVIA-KM`, como em `CFTV-SP280-KM219`. Quando há mais de um equipamento do mesmo tipo no mesmo quilômetro, acrescenta-se o sentido ou um número de ordem, como em `CFTV-SP280-KM219-L`. O código identifica a posição na rodovia. A troca física do aparelho é registrada como manutenção, com o novo número de série, e o histórico da posição é preservado. A situação pode ser operando, degradado, inoperante ou em manutenção.
 
-O registro de cada parada guarda o sistema afetado, a data e a hora de início e de fim, o motivo e as observações. Esses são os mesmos campos que a agência reguladora federal solicita às concessionárias nos registros de inoperância [7], o que facilita o uso dos dados do CMA em relatórios.
-
 Três conceitos são mantidos separados em todo o projeto, porque respondem a perguntas diferentes:
 
 - **Condição do equipamento:** como ele está agora.
@@ -191,10 +187,10 @@ Três conceitos são mantidos separados em todo o projeto, porque respondem a pe
 
 | Necessidade | Estrutura | Operação e custo |
 |---|---|---|
-| Encontrar um equipamento pelo código | Dicionário com o código como chave | Consulta direta, de custo constante em média [46] |
+| Encontrar um equipamento pelo código | Dicionário com o código como chave | Consulta direta, de custo constante em média [25] |
 | Percorrer todos os equipamentos para um filtro | Lista | Busca sequencial, de custo proporcional ao número de itens |
-| Consultar o histórico de um período | Lista ordenada pela data do evento | Busca binária para localizar o início do período, de custo logarítmico, mais a leitura dos registros encontrados [47][46] |
-| Montar a fila de manutenção | Lista ordenada por uma chave composta | Ordenação, de custo n log n [47] |
+| Consultar o histórico de um período | Lista ordenada pela data do evento | Busca binária para localizar o início do período, de custo logarítmico, mais a leitura dos registros encontrados [25] |
+| Montar a fila de manutenção | Lista ordenada por uma chave composta | Ordenação, de custo n log n [25] |
 | Detectar registros repetidos | Conjunto de chaves já vistas | Verificação de pertencimento |
 
 A busca binária só pode ser usada porque o histórico é mantido em ordem pela data do evento. A busca sequencial continua necessária nos filtros, em que qualquer campo pode ser o critério. O dicionário foi escolhido para o cadastro porque a consulta por código é a operação mais frequente do sistema.
@@ -325,13 +321,13 @@ Opções de aprofundamento desenvolvidas: **A (regras de diagnóstico e prioriza
 
 #### 3.3.1 Camadas e funcionalidades do CMA
 
-A norma ISO 13374, que trata do processamento de dados no monitoramento de condição, organiza o caminho do dado em seis blocos: aquisição, manipulação, detecção de estado, avaliação de saúde, avaliação de prognóstico e geração de recomendação [35]. Um padrão aberto derivado dessa norma acrescenta a apresentação como etapa própria [36]. Na arquitetura de referência de transportes dos Estados Unidos, o módulo de manutenção de equipamentos de campo coleta dados de estado e de falha e reúne tudo em uma visão única das necessidades de reparo [37].
+A norma ISO 13374, que trata do processamento de dados no monitoramento de condição, organiza o caminho do dado em seis blocos: aquisição, manipulação, detecção de estado, avaliação de saúde, avaliação de prognóstico e geração de recomendação [20].
 
-Com base nessas referências, o CMA foi organizado em seis camadas: aquisição, padronização e validação, base única, diagnóstico, priorização e apresentação. A priorização foi mantida como camada própria porque a definição das prioridades é citada de forma explícita no desafio e porque separa duas perguntas diferentes: como o equipamento está e o que deve ser feito primeiro. O detalhamento está na seção 5.
+Com base nessa referência, o CMA foi organizado em seis camadas: aquisição, padronização e validação, base única, diagnóstico, priorização e apresentação. A priorização foi mantida como camada própria porque a definição das prioridades é citada de forma explícita no desafio e porque separa duas perguntas diferentes: como o equipamento está e o que deve ser feito primeiro. O detalhamento está na seção 5.
 
 #### 3.3.2 Combinação de condição, risco de falha e criticidade
 
-A literatura de manutenção trata o risco como a combinação da chance de falha com a consequência da falha. Essa é a estrutura da fórmula de risco do IBM Maximo [28]. O guia de manutenção centrada em confiabilidade da NASA organiza as prioridades de atendimento em níveis, da emergência à ação adiável, conforme a consequência da falha, e reduz a prioridade quando há redundância [34].
+A literatura de manutenção trata o risco como a combinação da chance de falha com a consequência da falha. Essa é a estrutura da fórmula de risco do IBM Maximo [15]. O guia de manutenção centrada em confiabilidade da NASA organiza as prioridades de atendimento em níveis, da emergência à ação adiável, conforme a consequência da falha, e reduz a prioridade quando há redundância [19].
 
 Seguindo essa lógica, o CMA trabalha com três grandezas separadas:
 
@@ -370,7 +366,7 @@ Uma pequena mudança nos pesos inverte a fila. A matriz não usa esses pesos, e 
 
 #### 3.3.5 Aprofundamento B: análise de tendências e previsão
 
-A regressão linear simples descreve a relação entre duas variáveis por meio de uma reta, y = a + b·x, cujos coeficientes são calculados pelo método dos mínimos quadrados, que escolhe a reta com a menor soma dos quadrados das diferenças entre os valores medidos e os valores da reta [40][41].
+A regressão linear simples descreve a relação entre duas variáveis por meio de uma reta, y = a + b·x, cujos coeficientes são calculados pelo método dos mínimos quadrados, que escolhe a reta com a menor soma dos quadrados das diferenças entre os valores medidos e os valores da reta [22].
 
 **Variáveis no CMA**
 
@@ -399,7 +395,7 @@ Com n = 12, Σx = 66, Σy = 141,80, Σxy = 764,58 e Σx² = 506, obtém-se Sxy =
 
 ![Tendência da tensão da bateria do Callbox](images/tendencia_callbox.png)
 
-A bateria perde em média cerca de 0,107 V por semana, e a reta explica 99,7% da variação. A reta atinge o limite de alerta de 11,0 V na semana 13,1, ou seja, cerca de duas semanas após a última medição. O limite de 10,5 V corresponde à tensão final de descarga usual de uma bateria de chumbo-ácido de 12 V [45]. O limite de alerta de 11,0 V foi definido como margem para o agendamento da troca. O tipo de bateria dos Callbox da Motiva não é conhecido, e por isso esses valores são premissas do exemplo.
+A bateria perde em média cerca de 0,107 V por semana, e a reta explica 99,7% da variação. A reta atinge o limite de alerta de 11,0 V na semana 13,1, ou seja, cerca de duas semanas após a última medição. O limite de 10,5 V corresponde à tensão final de descarga usual de uma bateria de chumbo-ácido de 12 V [24]. O limite de alerta de 11,0 V foi definido como margem para o agendamento da troca. O tipo de bateria dos Callbox da Motiva não é conhecido, e por isso esses valores são premissas do exemplo.
 
 **Exemplo 2: perda de pacotes de uma câmera, sem tendência**
 
@@ -409,7 +405,7 @@ As dez leituras semanais, em percentual, foram 1,0, 1,2, 0,9, 1,1, 0,8, 1,1, 1,0
 
 Os dez valores semanais do índice foram 82, 81, 79, 78, 75, 74, 71, 69, 67 e 64. O resultado é b = −2,01 pontos por semana, a = 83,05 e R² = 0,988. A reta atinge o limite de 75 na semana 4, e a primeira leitura abaixo dele ocorre na semana 5. Mantido o ritmo, o índice chegaria ao limite de 50 cerca de sete semanas após a última medição.
 
-Os três exemplos foram calculados manualmente e conferidos com a função de regressão linear da biblioteca padrão do Python [42].
+Os três exemplos foram calculados manualmente e conferidos com a função de regressão linear da biblioteca padrão do Python.
 
 **Como o resultado apoia a decisão**
 
@@ -428,7 +424,7 @@ O sinal de tendência é exibido ao gestor junto com o tempo estimado até o lim
 
 **Cuidados no uso do método**
 
-A projeção além dos dados observados é o ponto mais frágil do método, e um único valor muito diferente dos demais pode alterar bastante a reta [43]. A degradação real nem sempre é linear [44]. Por esses motivos, a projeção só é exibida quando há pelo menos 8 medições semanais e R² de 0,50 ou mais, é tratada como estimativa, e a série é reiniciada após cada manutenção, porque a troca de uma peça interrompe a tendência anterior.
+A projeção além dos dados observados é o ponto mais frágil do método, e um único valor muito diferente dos demais pode alterar bastante a reta [23]. A degradação real nem sempre é linear. Por esses motivos, a projeção só é exibida quando há pelo menos 8 medições semanais e R² de 0,50 ou mais, é tratada como estimativa, e a série é reiniciada após cada manutenção, porque a troca de uma peça interrompe a tendência anterior.
 
 ## 4. Dados e indicadores de condição
 
@@ -466,8 +462,6 @@ São necessárias pelo menos 14 leituras válidas nos últimos 30 dias. Com meno
 | Crítico | Menos de 50 |
 | Desconhecido | Dado insuficiente ou desatualizado |
 
-A classificação de equipamentos de rodovia em faixas de condição é uma prática adotada por órgãos de transporte, que também publicam medidas de disponibilidade e de confiabilidade em painéis [20].
-
 ### 4.2 Aplicação em equipamentos simulados
 
 | Equipamento | Disponibilidade | Alarmes (leves, moderados, críticos) | Piora | Preventiva (dias / intervalo) | Idade / vida útil | Índice | Classe |
@@ -504,7 +498,7 @@ Os três fatores variam de 0 a 1 e são o complemento das notas correspondentes 
 
 Para o PMV-SP280-KM205: risco = 100 × (0,5 × 0,700 + 0,3 × 0,111 + 0,2 × 0,600) = 50,33.
 
-A tendência recebeu o maior peso porque é uma degradação observada no próprio equipamento. A idade recebeu o menor peso porque, em equipamentos eletrônicos, a maior parte das falhas não está ligada à idade [34]. Os alarmes não entram no risco, porque descrevem o presente e já fazem parte do índice de saúde.
+A tendência recebeu o maior peso porque é uma degradação observada no próprio equipamento. A idade recebeu o menor peso porque, em equipamentos eletrônicos, a maior parte das falhas não está ligada à idade [19]. Os alarmes não entram no risco, porque descrevem o presente e já fazem parte do índice de saúde.
 
 | Classe de risco | Faixa |
 |---|---|
@@ -516,9 +510,9 @@ A tendência recebeu o maior peso porque é uma degradação observada no própr
 
 | Indicador | Definição |
 |---|---|
-| Disponibilidade | Capacidade de um item estar em condições de executar sua função em um dado instante ou intervalo de tempo [15]. No cálculo contratual, horas efetivas de operação divididas pelas horas previstas no mês [5] |
-| Tempo médio entre falhas | Tempo de funcionamento dividido pelo número de falhas [15] |
-| Tempo médio de reparo | Tempo total de restabelecimento dividido pelo número de reparos [15] |
+| Disponibilidade | Capacidade de um item estar em condições de executar sua função em um dado instante ou intervalo de tempo [7]. No cálculo contratual, horas efetivas de operação divididas pelas horas previstas no mês [3] |
+| Tempo médio entre falhas | Tempo de funcionamento dividido pelo número de falhas [7] |
+| Tempo médio de reparo | Tempo total de restabelecimento dividido pelo número de reparos [7] |
 | Margem até o limite | Limite de parada do contrato menos as horas em que o equipamento já está parado |
 
 ## 5. Arquitetura do CMA
@@ -538,7 +532,7 @@ A tendência recebeu o maior peso porque é uma degradação observada no própr
 
 1. Os equipamentos e as equipes de campo geram dados em quatro fontes: sistemas de alarme, equipamentos, planilhas de ordens de serviço e registros de inspeção.
 2. A camada de aquisição recebe cada registro e anota a origem e o horário.
-3. A camada de padronização converte códigos, unidades e severidades para um formato único e marca a qualidade de cada dado como bom, ruim ou indeterminado, conforme a amostra consultada da ISO 13374 [35].
+3. A camada de padronização converte códigos, unidades e severidades para um formato único e marca a qualidade de cada dado como bom, ruim ou indeterminado, conforme a amostra consultada da ISO 13374 [20].
 4. A base única guarda o cadastro e o histórico.
 5. A camada de diagnóstico calcula o índice de saúde, define a classe e calcula o risco de falha e a tendência.
 6. O índice, a classe, o risco e a tendência voltam para a base, formando o histórico de índices.
@@ -611,7 +605,7 @@ O quinto exemplo mostra um limite reconhecido da regra. O Callbox do km 212 est�
 
 ## 7. Painel operacional
 
-O painel foi planejado para ser lido em três passos: visão geral, comparação e detalhe. Essa organização segue a recomendação de que um painel mostre em uma única tela o que precisa de atenção e permita chegar ao detalhe em seguida [38]. A classe de cada equipamento aparece sempre escrita, porque a cor não deve ser o único meio de transmitir uma informação [39].
+O painel foi planejado para ser lido em três passos: visão geral, comparação e detalhe. Essa organização segue a recomendação de que um painel mostre em uma única tela o que precisa de atenção e permita chegar ao detalhe em seguida [21]. A classe de cada equipamento aparece sempre escrita, porque a cor não deve ser o único meio de transmitir uma informação.
 
 | Visualização | O que mostra | Pergunta do gestor | Forma |
 |---|---|---|---|
@@ -628,23 +622,23 @@ Esboço da tela:
 
 ```text
 +==============================================================================+
-| CMA  Centro Inteligente de Monitoramento de Ativos    SP-280  km 205 a 237   |
+| CMA  Centro Inteligente de Monitoramento de Ativos    SP-280  km 205 a 237 |
 +==============================================================================+
-| SITUAÇÃO GERAL                                                               |
-|   Equipamentos: 6    Normal: 2    Atenção: 3    Crítico: 1                   |
+| SITUAÇÃO GERAL |
+|   Equipamentos: 6    Normal: 2    Atenção: 3    Crítico: 1 |
 +--------------------------------------+---------------------------------------+
-| LOCALIZAÇÃO POR QUILÔMETRO           | COMPARAÇÃO DOS ÍNDICES (média 63,7)   |
-|  km   205  206  208  212  219  237   |  SAT-KM237  28,0 Crítico |####        |
-|        A    A    A    N    N    C    |  SCA-KM208  60,3 Atenção |########    |
-|  N Normal  A Atenção  C Crítico      |  CFTV-KM206 61,5 Atenção |########    |
-|                                      |  PMV-KM205  64,3 Atenção |########    |
-|                                      |  CBX-KM212  82,4 Normal  |##########  |
-|                                      |  CFTV-KM219 85,6 Normal  |########### |
+| LOCALIZAÇÃO POR QUILÔMETRO | COMPARAÇÃO DOS ÍNDICES (média 63,7) |
+|  km   205  206  208  212  219  237 |  SAT-KM237  28,0 Crítico |#### |
+|        A    A    A    N    N    C |  SCA-KM208  60,3 Atenção |######## |
+|  N Normal  A Atenção  C Crítico |  CFTV-KM206 61,5 Atenção |######## |
+| |  PMV-KM205  64,3 Atenção |######## |
+| |  CBX-KM212  82,4 Normal |########## |
+| |  CFTV-KM219 85,6 Normal |########### |
 +--------------------------------------+---------------------------------------+
-| TENDÊNCIA  CBX-KM212                 | FILA DE PRIORIDADE                    |
-|  Queda de 0,107 V por semana         |  1. CFTV-KM206  Priorizar (inoperante)|
-|  Alerta em cerca de 2 semanas        |  2. SCA-KM208   Priorizar             |
-|                                      |  3. PMV-KM205   Programar             |
+| TENDÊNCIA  CBX-KM212 | FILA DE PRIORIDADE |
+|  Queda de 0,107 V por semana |  1. CFTV-KM206  Priorizar (inoperante)|
+|  Alerta em cerca de 2 semanas |  2. SCA-KM208   Priorizar |
+| |  3. PMV-KM205   Programar |
 +--------------------------------------+---------------------------------------+
 ```
 
@@ -704,9 +698,9 @@ A verificação utilizará os valores calculados neste documento como casos de t
 
 **Dados simulados.** Todos os equipamentos, leituras e resultados são simulados. Os valores foram escolhidos para serem coerentes com o funcionamento real dos equipamentos e para permitir o teste das regras.
 
-**Exemplo regulatório.** Os limites de indisponibilidade utilizados vêm do contrato de uma rodovia federal operada por outra concessionária [5][6]. O cenário simulado é uma rodovia estadual da Motiva. Os limites foram usados por analogia, e os contratos reais do trecho não foram localizados. O Callbox não consta na tabela de limites desse contrato.
+**Exemplo regulatório.** Os limites de indisponibilidade utilizados vêm do contrato de uma rodovia federal operada por outra concessionária [3][4]. O cenário simulado é uma rodovia estadual da Motiva. Os limites foram usados por analogia, e os contratos reais do trecho não foram localizados. O Callbox não consta na tabela de limites desse contrato.
 
-**Fontes consultadas em parte.** A norma ISO 13374 é paga, e apenas a amostra gratuita da Parte 2 foi consultada [35]. A norma ABNT NBR 5462 foi citada pela referência oficial.
+**Fontes consultadas em parte.** A norma ISO 13374 é paga, e apenas a amostra gratuita da Parte 2 foi consultada [20]. A norma ABNT NBR 5462 foi citada pela referência oficial.
 
 **Informações de fabricantes.** As vantagens das soluções analisadas na seção 3.1.5 vêm da documentação dos próprios fabricantes. As limitações foram identificadas a partir da documentação pública.
 
@@ -714,54 +708,29 @@ A verificação utilizará os valores calculados neste documento como casos de t
 
 ## 11. Referências
 
-Todas as páginas foram acessadas em 2 dez. 2026.
-
-1. NEOFEED. **A CCR agora é Motiva. Mas isso vai além de um rebranding**. Conteúdo apresentado por Motiva. 14 jul. 2025. Disponível em: https://neofeed.com.br/brand-stories/apresentado-por-motiva/a-ccr-agora-e-motiva-mas-isso-vai-alem-de-um-rebranding
-2. MOTIVA. **Motiva Rodovias**. Disponível em: https://rodovias.motiva.com.br/
-3. MOTIVA. **Sobre a SPVias**. Disponível em: https://rodovias.motiva.com.br/spvias/sobre/sobre-sp-vias/
-4. MOTIVA SOROCABANA. **Motiva Sorocabana implanta novos painéis de mensagens variáveis em rodovias do interior paulista**. 29 abr. 2026. Disponível em: https://rodovias.motiva.com.br/sorocabana/noticias/2026/abril/motiva-sorocabana-implanta-novos-paineis-de-mensagens-variaveis-/
-5. AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). **Programa de Exploração da Rodovia (PER)**: volume I: concessão rodoviária BR-040/GO/MG. Anexo do edital de concessão, versão publicada na página do projeto. Item 3.4.12, tabela 1. Brasília, DF: ANTT, [2024]. Disponível em: https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/br-040-go-mg-rota-dos-cristais/arquivos-para-download/edital-e-anexos/programa-de-exploracao-da-rodovia-volume-i
-6. AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). **Via Cristais**. Lista de concessões. Disponível em: https://www.gov.br/antt/pt-br/assuntos/rodovias/concessionarias/lista-de-concessoes/via-cristais
-7. AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). **Ofício Circular SEI nº 868/2026/SUROD/DIR-ANTT**: envio dos dados operacionais pelas concessionárias e utilização do SIR pela fiscalização. Brasília, DF: ANTT, 4 mar. 2026. Disponível em: https://www.gov.br/antt/pt-br/assuntos/rodovias/normativos-surod/oficios-circulares-orientativos/oficio-circular-no-868-2026-surod-dir-antt.pdf
-8. AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). **Ofício Circular SEI nº 1191/2026/SUROD/DIR-ANTT**: orientações contratos dos verificadores. Brasília, DF: ANTT, 17 mar. 2026. Disponível em: https://www.gov.br/antt/pt-br/assuntos/rodovias/normativos-surod/oficios-circulares-orientativos/oficio-circular-no-1191-2026-surod-dir-antt.pdf
-9. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-C-SAU-CFTV-IVA**: inspeção de tráfego por meio de sistema de monitoração CFTV-IVA. Revisão 00. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/28321133-b4aa-4652-8749-b7dc63171969/download/et-surod-gefor-c-sau-cftv-iva.pdf
-10. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-C-OPE-RSC-SF**: requisitos do sistema de comunicação com o usuário via rede de dados sem fio. Revisão 00. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/de03f08f-a3f4-4363-bcef-7612c43a7b8b/download/et-surod-gefor-c-ope-rsc-sf.pdf
-11. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-FIS-EQP**: procedimentos de fiscalização da operacionalidade de equipamentos. Revisão 0. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/0f3170bf-d238-4180-9166-c71410993b75/download/et-surod-gefor-fis-eqp.pdf
-12. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-S-EQP-PMV**. Revisão 00. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/568bd409-e7aa-4092-83d8-03acd7c8bb90/download/et-surod-gefor-s-eqp-pmv.pdf
-13. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-S-OPR-EQP-04-SCA**. Revisão 0. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/be72cfca-5cff-4ba6-982a-65735e12fb67/download/et-surod-gefor-s-opr-eqp-04-sca.pdf
-14. AGÊNCIA DE TRANSPORTE DO ESTADO DE SÃO PAULO (ARTESP). **ET-SUROD-GEFOR-S-OPE-EQP-CALLBOX**. Revisão 0. São Paulo: ARTESP, 2026. Disponível em: https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/b59e842a-cf00-4446-8071-6ae626c5c721/download/et-surod-gefor-s-ope-eqp-callbox.pdf
-15. ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 5462**: confiabilidade e mantenabilidade. Rio de Janeiro: ABNT, 1994.
-16. ZHU, Tianwen et al. **A survey of predictive maintenance**: systems, purposes and approaches. arXiv:1912.07383v2, 22 mar. 2024. Disponível em: https://arxiv.org/abs/1912.07383
-17. FEDERAL HIGHWAY ADMINISTRATION. **Guidelines for transportation management systems maintenance concept and plans**. Capítulo 2, capítulo 4 e apêndice B. Disponível em: https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/chapter2.htm e https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/chapter4.htm e https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/appendix-b.htm
-18. FEDERAL HIGHWAY ADMINISTRATION. **Traffic detector handbook**: third edition: volume II. Chapter 6: sensor maintenance. FHWA-HRT-06-139. Disponível em: https://www.fhwa.dot.gov/publications/research/operations/its/06139/chapt6.cfm
-19. FEDERAL HIGHWAY ADMINISTRATION. **iFlorida model deployment final evaluation report**. Seção 3: maintaining a network of field devices. Disponível em: https://ops.fhwa.dot.gov/publications/fhwahop08050/chap_3.htm
-20. FEDERAL HIGHWAY ADMINISTRATION. **Applying transportation asset management to intelligent transportation systems assets**: a primer. FHWA-HOP-20-047. 2022. Disponível em: https://ops.fhwa.dot.gov/publications/fhwahop20047/chap5.htm
-21. AASHTO, ITE e NEMA. **NTCIP 1203 v04.05**: object definitions for dynamic message signs. Rascunho para comentários. 12 set. 2024. Disponível em: https://ite.org/ITEORG/assets/File/NTCIP%201203v04-05_UCD.pdf
-22. AASHTO, ITE e NEMA. **NTCIP 1204 v05.04**: environmental sensor station interface protocol. Rascunho para comentários. 10 out. 2024. Disponível em: https://ite.org/ITEORG/assets/File/NTCIP%201204v0504_UCD.pdf
-23. DAKTRONICS. **Generic service VF-24XX Gen 4 display manual**. DD3875382. 2018. Disponível em: https://www.daktronics.com/web-documents/customer-service-manuals/dd3875382.pdf
-24. AXIS COMMUNICATIONS. **AXIS Image Health Analytics**: user manual. Disponível em: https://help.axis.com/en-us/axis-image-health-analytics
-25. VAISALA. **Present weather detector PWD22**: user's guide. M210543EN-B. 2004. Disponível em: https://gml.noaa.gov/aftp/data/aer/doc/manuals/PWD22_Manual.pdf
-26. CAMPBELL SCIENTIFIC. **How often does the T107 or the ET107 need to be calibrated?** Disponível em: https://www.campbellsci.com.au/faqs?v=1725
-27. KUMAR, M. e ERICKSON, C. **Case studies of maintaining ITS devices in rural areas**. Western Transportation Institute, 2006. Disponível em: https://westerntransportationinstitute.org/wp-content/uploads/2016/08/426349_ITS_Maint_Final_Report.pdf
-28. IBM. **Default scores**. IBM Maximo Health. Disponível em: https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=settings-default-scores
-29. IBM. **IBM Maximo Application Suite pricing**. Disponível em: https://www.ibm.com/products/maximo/pricing
-30. ZABBIX. **Zabbix manual**: features e SLA. Disponível em: https://www.zabbix.com/documentation/current/en/manual/introduction/features
-31. SILVA, Tiago de Jesus e PEDROSO, Gabriel. **Caso de uso**: maior prontidão e eficiência nos serviços da CCR com Zabbix. Zabbix Conference LatAm 2023. Disponível em: https://assets.zabbix.com/events/2023/conference_latam_2023/slides/3-gabriel-tiago-conference-2023.pdf
-32. KAMMER, Michael. **Highway monitoring with Zabbix and Nova Rota do Oeste**. Zabbix Blog, 1 abr. 2026. Disponível em: https://blog.zabbix.com/highway-monitoring-with-zabbix-and-nova-rota-oeste/32810/
-33. FRACTTAL. **Mejores softwares para medir MTBF y MTTR**. 18 nov. 2026. Disponível em: https://www.fracttal.com/es/blog/software-mtbf-mttr-mantenimiento-industrial
-34. NATIONAL AERONAUTICS AND SPACE ADMINISTRATION (NASA). **Reliability-centered maintenance guide for facilities and collateral equipment**. 2008. Disponível em: https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf
-35. INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO 13374-2:2007**: condition monitoring and diagnostics of machines: data processing, communication and presentation: part 2: data processing. Amostra gratuita. Disponível em: https://cdn.standards.iteh.ai/samples/36645/a8422381958f4001b6b62df06e85092f/ISO-13374-2-2007.pdf
-36. NAPPI, Roberto. **Integrated maintenance**: analysis and perspective of innovation in railway sector. arXiv:1404.7560, 2014. Disponível em: https://arxiv.org/abs/1404.7560
-37. ARC-IT. **MCM field equipment maintenance**. Architecture Reference for Cooperative and Intelligent Transportation. Disponível em: https://www.arc-it.net/html/functionalobjects/funobj453.html
-38. FEW, Stephen. **Why most dashboards fail**. Perceptual Edge, 2007. Disponível em: https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf
-39. W3C. **Understanding success criterion 1.4.1**: use of color. WCAG 2.2. Disponível em: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
-40. UNIVERSIDADE FEDERAL DE PERNAMBUCO. Centro de Informática. **Modelo de regressão simples**. Disponível em: https://www.cin.ufpe.br/~rmcrs/ESAP/arquivos/RegressaoSimples.pdf
-41. MORETTIN, Pedro A. **Regressão linear simples**. Aula 4 da disciplina MAE 5905. Instituto de Matemática e Estatística da Universidade de São Paulo, 2021. Disponível em: https://users.ime.usp.br/~pam/Aula4.pdf
-42. PYTHON SOFTWARE FOUNDATION. **statistics**: mathematical statistics functions. Disponível em: https://docs.python.org/3/library/statistics.html
-43. NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY (NIST). **Linear least squares regression**. Seção 4.1.4.1. Disponível em: https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm
-44. MATHWORKS. **RUL estimation using RUL estimator models**. Predictive Maintenance Toolbox. Disponível em: https://www.mathworks.com/help/predmaint/ug/rul-estimation-using-rul-estimator-models.html
-45. BATTERY UNIVERSITY. **BU-501**: basics about discharging. 2021. Disponível em: https://batteryuniversity.com/article/bu-501-basics-about-discharging
-46. PYTHON SOFTWARE FOUNDATION. **Time complexity of operations on built-in types** e **bisect**: array bisection algorithm. Disponível em: https://docs.python.org/3/builtins/time-complexity.html e https://docs.python.org/3/library/bisect.html
-47. CORMEN, Thomas H. et al. **Algoritmos**: teoria e prática. 3. ed. Rio de Janeiro: Elsevier, 2012.
-48. ARTESP. **Estações meteorológicas reforçam segurança nas rodovias concedidas do Estado**. ABC do ABC, 18 out. 2024. Disponível em: https://abcdoabc.com.br/estacoes-meteorologicas-reforcam-seguranca-nas-rodovias-concedidas-do-estado/
-49. MEDEIROS, H. **Motiva e CART vão instalar mais de 80 torres celulares em rodovias**. Teletime, 6 nov. 2026. Disponível em: https://teletime.com.br/06/11/2026/cart-motiva-80-torres-rodovias/
+1. **Motiva Rodovias.** Extensão da malha, estados atendidos, concessionárias e número de câmeras. https://rodovias.motiva.com.br/
+2. **SPVias.** Trecho da SP-280 operado pela concessionária. https://rodovias.motiva.com.br/spvias/sobre/sobre-sp-vias/
+3. **ANTT, Programa de Exploração da Rodovia da BR-040/GO/MG.** Requisitos dos sistemas, limites de parada e desempenho mínimo por equipamento. https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/br-040-go-mg-rota-dos-cristais/arquivos-para-download/edital-e-anexos/programa-de-exploracao-da-rodovia-volume-i
+4. **ANTT, Via Cristais.** Concessionária responsável pela BR-040/GO/MG. https://www.gov.br/antt/pt-br/assuntos/rodovias/concessionarias/lista-de-concessoes/via-cristais
+5. **ARTESP, especificação de fiscalização de PMV.** Falhas registradas em painéis e uso das câmeras na conferência de outros equipamentos. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/568bd409-e7aa-4092-83d8-03acd7c8bb90/download/et-surod-gefor-s-eqp-pmv.pdf
+6. **ARTESP, especificação de fiscalização de estações meteorológicas.** Variáveis medidas pela estação. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/be72cfca-5cff-4ba6-982a-65735e12fb67/download/et-surod-gefor-s-opr-eqp-04-sca.pdf
+7. **ABNT NBR 5462, Confiabilidade e mantenabilidade.** Definições de manutenção corretiva, preventiva e preditiva e dos indicadores de gestão. Norma sem acesso público gratuito
+8. **Zhu et al., A survey of predictive maintenance.** Comparação de custos entre os tipos de manutenção e casos em que a corretiva é inadequada. https://arxiv.org/abs/1912.07383
+9. **FHWA, guia de manutenção de sistemas de gerenciamento de tráfego.** Partes da câmera, itens que dependem de inspeção em campo e momento em que as falhas são percebidas. https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/chapter2.htm
+10. **NTCIP 1203, painéis de mensagens.** Dados de estado que o próprio painel informa. https://ite.org/ITEORG/assets/File/NTCIP%201203v04-05_UCD.pdf
+11. **Daktronics, manual de serviço de painel.** Componentes do painel, fontes redundantes e limite de rotação do ventilador. https://www.daktronics.com/web-documents/customer-service-manuals/dd3875382.pdf
+12. **Axis, Image Health Analytics.** Degradações de imagem que podem ser detectadas automaticamente. https://help.axis.com/en-us/axis-image-health-analytics
+13. **Vaisala, manual do sensor PWD22.** Efeito da lente suja na medida de visibilidade e aviso de sujeira. https://gml.noaa.gov/aftp/data/aer/doc/manuals/PWD22_Manual.pdf
+14. **Western Transportation Institute, estudo de manutenção em áreas rurais.** Energia e comunicação como causas mais comuns de falha em campo. https://westerntransportationinstitute.org/wp-content/uploads/2016/08/426349_ITS_Maint_Final_Report.pdf
+15. **IBM Maximo Health.** Pontuações de saúde, criticidade e fórmula de risco. https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=settings-default-scores
+16. **Zabbix, manual.** Funcionalidades e medição de disponibilidade. https://www.zabbix.com/documentation/current/en/manual/introduction/features
+17. **Zabbix Conference LatAm 2023, caso de uso em rodovias.** Monitoramento de SAT, PMV, Callbox e CFTV desde 2019. https://assets.zabbix.com/events/2023/conference_latam_2023/slides/3-gabriel-tiago-conference-2023.pdf
+18. **Fracttal.** Indicadores de tempo médio entre falhas, tempo médio de reparo e disponibilidade. https://www.fracttal.com/es/blog/software-mtbf-mttr-mantenimiento-industrial
+19. **NASA, guia de manutenção centrada em confiabilidade.** Níveis de prioridade conforme a consequência da falha e relação entre idade e falha. https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf
+20. **ISO 13374-2, amostra gratuita.** Blocos de processamento de dados e marcação da qualidade do dado. https://cdn.standards.iteh.ai/samples/36645/a8422381958f4001b6b62df06e85092f/ISO-13374-2-2007.pdf
+21. **Stephen Few, Why most dashboards fail.** Organização do painel em uma única tela. https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf
+22. **UFPE, Modelo de regressão simples.** Método dos mínimos quadrados e fórmulas dos coeficientes. https://www.cin.ufpe.br/~rmcrs/ESAP/arquivos/RegressaoSimples.pdf
+23. **NIST, Linear least squares regression.** Limites da projeção e efeito de valores muito diferentes dos demais. https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm
+24. **Battery University, BU-501.** Tensão final de descarga de baterias de chumbo-ácido. https://batteryuniversity.com/article/bu-501-basics-about-discharging
+25. **Python, documentação oficial.** Custo das operações em dicionários, listas e ordenação. https://docs.python.org/3/builtins/time-complexity.html
+26. **ABC do ABC, estações meteorológicas nas rodovias paulistas.** Uso das estações na operação e limites de visibilidade e de chuva. https://abcdoabc.com.br/estacoes-meteorologicas-reforcam-seguranca-nas-rodovias-concedidas-do-estado/
