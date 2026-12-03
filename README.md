@@ -708,29 +708,29 @@ A verificação utilizará os valores calculados neste documento como casos de t
 
 ## 11. Referências
 
-1. **Motiva Rodovias.** Extensão da malha, estados atendidos, concessionárias e número de câmeras. https://rodovias.motiva.com.br/
-2. **SPVias.** Trecho da SP-280 operado pela concessionária. https://rodovias.motiva.com.br/spvias/sobre/sobre-sp-vias/
-3. **ANTT, Programa de Exploração da Rodovia da BR-040/GO/MG.** Requisitos dos sistemas, limites de parada e desempenho mínimo por equipamento. https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/br-040-go-mg-rota-dos-cristais/arquivos-para-download/edital-e-anexos/programa-de-exploracao-da-rodovia-volume-i
-4. **ANTT, Via Cristais.** Concessionária responsável pela BR-040/GO/MG. https://www.gov.br/antt/pt-br/assuntos/rodovias/concessionarias/lista-de-concessoes/via-cristais
-5. **ARTESP, especificação de fiscalização de PMV.** Falhas registradas em painéis e uso das câmeras na conferência de outros equipamentos. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/568bd409-e7aa-4092-83d8-03acd7c8bb90/download/et-surod-gefor-s-eqp-pmv.pdf
-6. **ARTESP, especificação de fiscalização de estações meteorológicas.** Variáveis medidas pela estação. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/be72cfca-5cff-4ba6-982a-65735e12fb67/download/et-surod-gefor-s-opr-eqp-04-sca.pdf
-7. **ABNT NBR 5462, Confiabilidade e mantenabilidade.** Definições de manutenção corretiva, preventiva e preditiva e dos indicadores de gestão. Norma sem acesso público gratuito
-8. **Zhu et al., A survey of predictive maintenance.** Comparação de custos entre os tipos de manutenção e casos em que a corretiva é inadequada. https://arxiv.org/abs/1912.07383
-9. **FHWA, guia de manutenção de sistemas de gerenciamento de tráfego.** Partes da câmera, itens que dependem de inspeção em campo e momento em que as falhas são percebidas. https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/chapter2.htm
-10. **NTCIP 1203, painéis de mensagens.** Dados de estado que o próprio painel informa. https://ite.org/ITEORG/assets/File/NTCIP%201203v04-05_UCD.pdf
-11. **Daktronics, manual de serviço de painel.** Componentes do painel, fontes redundantes e limite de rotação do ventilador. https://www.daktronics.com/web-documents/customer-service-manuals/dd3875382.pdf
-12. **Axis, Image Health Analytics.** Degradações de imagem que podem ser detectadas automaticamente. https://help.axis.com/en-us/axis-image-health-analytics
-13. **Vaisala, manual do sensor PWD22.** Efeito da lente suja na medida de visibilidade e aviso de sujeira. https://gml.noaa.gov/aftp/data/aer/doc/manuals/PWD22_Manual.pdf
-14. **Western Transportation Institute, estudo de manutenção em áreas rurais.** Energia e comunicação como causas mais comuns de falha em campo. https://westerntransportationinstitute.org/wp-content/uploads/2016/08/426349_ITS_Maint_Final_Report.pdf
-15. **IBM Maximo Health.** Pontuações de saúde, criticidade e fórmula de risco. https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=settings-default-scores
-16. **Zabbix, manual.** Funcionalidades e medição de disponibilidade. https://www.zabbix.com/documentation/current/en/manual/introduction/features
-17. **Zabbix Conference LatAm 2023, caso de uso em rodovias.** Monitoramento de SAT, PMV, Callbox e CFTV desde 2019. https://assets.zabbix.com/events/2023/conference_latam_2023/slides/3-gabriel-tiago-conference-2023.pdf
-18. **Fracttal.** Indicadores de tempo médio entre falhas, tempo médio de reparo e disponibilidade. https://www.fracttal.com/es/blog/software-mtbf-mttr-mantenimiento-industrial
-19. **NASA, guia de manutenção centrada em confiabilidade.** Níveis de prioridade conforme a consequência da falha e relação entre idade e falha. https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf
-20. **ISO 13374-2, amostra gratuita.** Blocos de processamento de dados e marcação da qualidade do dado. https://cdn.standards.iteh.ai/samples/36645/a8422381958f4001b6b62df06e85092f/ISO-13374-2-2007.pdf
-21. **Stephen Few, Why most dashboards fail.** Organização do painel em uma única tela. https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf
-22. **UFPE, Modelo de regressão simples.** Método dos mínimos quadrados e fórmulas dos coeficientes. https://www.cin.ufpe.br/~rmcrs/ESAP/arquivos/RegressaoSimples.pdf
-23. **NIST, Linear least squares regression.** Limites da projeção e efeito de valores muito diferentes dos demais. https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm
-24. **Battery University, BU-501.** Tensão final de descarga de baterias de chumbo-ácido. https://batteryuniversity.com/article/bu-501-basics-about-discharging
-25. **Python, documentação oficial.** Custo das operações em dicionários, listas e ordenação. https://docs.python.org/3/builtins/time-complexity.html
-26. **ABC do ABC, estações meteorológicas nas rodovias paulistas.** Uso das estações na operação e limites de visibilidade e de chuva. https://abcdoabc.com.br/estacoes-meteorologicas-reforcam-seguranca-nas-rodovias-concedidas-do-estado/
+1. Motiva Rodovias: malha e câmeras. https://rodovias.motiva.com.br/
+2. SPVias: trecho da SP-280. https://rodovias.motiva.com.br/spvias/sobre/sobre-sp-vias/
+3. ANTT, PER da BR-040: limites por equipamento. https://www.gov.br/antt/pt-br/assuntos/rodovias/novos-projetos-em-rodovias/br-040-go-mg-rota-dos-cristais/arquivos-para-download/edital-e-anexos/programa-de-exploracao-da-rodovia-volume-i
+4. ANTT: concessionária Via Cristais. https://www.gov.br/antt/pt-br/assuntos/rodovias/concessionarias/lista-de-concessoes/via-cristais
+5. ARTESP: fiscalização de PMV. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/568bd409-e7aa-4092-83d8-03acd7c8bb90/download/et-surod-gefor-s-eqp-pmv.pdf
+6. ARTESP: estações meteorológicas. https://dadosabertos.artesp.sp.gov.br/dataset/f9f9c624-5466-44a4-afac-79c9fe13032b/resource/be72cfca-5cff-4ba6-982a-65735e12fb67/download/et-surod-gefor-s-opr-eqp-04-sca.pdf
+7. ABNT NBR 5462: tipos de manutenção. Norma sem acesso público gratuito
+8. Zhu et al.: manutenção preditiva. https://arxiv.org/abs/1912.07383
+9. FHWA: manutenção de equipamentos de tráfego. https://ops.fhwa.dot.gov/docs/tmsmaintcptandplans/chapter2.htm
+10. NTCIP 1203: dados do PMV. https://ite.org/ITEORG/assets/File/NTCIP%201203v04-05_UCD.pdf
+11. Daktronics: componentes do painel. https://www.daktronics.com/web-documents/customer-service-manuals/dd3875382.pdf
+12. Axis: degradação de imagem. https://help.axis.com/en-us/axis-image-health-analytics
+13. Vaisala: sensor de visibilidade. https://gml.noaa.gov/aftp/data/aer/doc/manuals/PWD22_Manual.pdf
+14. WTI: falhas em áreas rurais. https://westerntransportationinstitute.org/wp-content/uploads/2016/08/426349_ITS_Maint_Final_Report.pdf
+15. IBM Maximo: saúde e risco. https://www.ibm.com/docs/en/mhmpmh-and-p-u/cd?topic=settings-default-scores
+16. Zabbix: funcionalidades. https://www.zabbix.com/documentation/current/en/manual/introduction/features
+17. Zabbix: caso de uso em rodovias. https://assets.zabbix.com/events/2023/conference_latam_2023/slides/3-gabriel-tiago-conference-2023.pdf
+18. Fracttal: indicadores de manutenção. https://www.fracttal.com/es/blog/software-mtbf-mttr-mantenimiento-industrial
+19. NASA: manutenção centrada em confiabilidade. https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf
+20. ISO 13374-2: blocos de processamento. https://cdn.standards.iteh.ai/samples/36645/a8422381958f4001b6b62df06e85092f/ISO-13374-2-2007.pdf
+21. Stephen Few: painéis. https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf
+22. UFPE: regressão linear simples. https://www.cin.ufpe.br/~rmcrs/ESAP/arquivos/RegressaoSimples.pdf
+23. NIST: limites da regressão. https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm
+24. Battery University: tensão de descarga. https://batteryuniversity.com/article/bu-501-basics-about-discharging
+25. Python: custo das operações. https://docs.python.org/3/builtins/time-complexity.html
+26. ABC do ABC: estações nas rodovias paulistas. https://abcdoabc.com.br/estacoes-meteorologicas-reforcam-seguranca-nas-rodovias-concedidas-do-estado/
