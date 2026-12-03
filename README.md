@@ -644,11 +644,13 @@ Esboço da tela:
 
 ## 8. Papel da análise computacional e da Inteligência Artificial
 
-A solução utiliza três níveis de análise.
+A solução utiliza quatro níveis de análise.
 
 **Regra e cálculo explícitos.** As notas do índice de saúde, os pesos, as faixas de classificação e a matriz de decisão foram definidos no projeto e são aplicados pelo computador sempre da mesma forma. Esse nível utiliza estruturas de dados, busca, ordenação, estruturas condicionais, repetições e funções. Sua principal vantagem é a rastreabilidade: toda recomendação pode ser explicada pelos dados e pela regra que a produziu.
 
 **Aprendizado a partir dos dados.** Na regressão linear, os coeficientes da reta não são escolhidos por nós. Eles são estimados a partir do histórico de cada equipamento e atualizados a cada nova medição. É um modelo simples e transparente, que pode ser conferido manualmente, e é nesse sentido que a solução aprende com os dados.
+
+**Modelo de linguagem para cruzar informações.** Um modelo de linguagem (LLM) será direcionado para analisar e cruzar as informações de cada equipamento, como alarmes, observações de inspeção, histórico de manutenção, índice de saúde e tendência. Ele produz um resumo em texto para o gestor e aponta relações entre os registros, como a repetição de um mesmo problema em equipamentos próximos. O modelo recebe os dados já calculados e não altera o índice, a classe nem a ordem da fila, que continuam definidos pelas regras. Dessa forma, a recomendação permanece rastreável, e o texto gerado funciona como apoio à leitura.
 
 **Etapas futuras.** Modelos mais complexos, como curvas de degradação não lineares, detecção automática de anomalias e aprendizado de máquina com várias variáveis, dependem de um histórico real de falhas, que não possuímos nesta etapa.
 
@@ -658,24 +660,26 @@ A solução proposta apoia a decisão de manutenção com indicadores e projeç�
 
 ### 9.1 Funcionalidades a desenvolver
 
-1. Carga do cadastro e do histórico a partir de arquivos de dados simulados.
+1. Criação do banco de dados e carga do cadastro e do histórico com dados simulados.
 2. Validação dos registros e marcação da qualidade de cada dado.
 3. Cálculo do índice de saúde e classificação da condição, com o motivo.
 4. Cálculo do risco de falha e da tendência por regressão linear.
 5. Aplicação da matriz de decisão e montagem da fila de prioridade.
-6. Painel com as seis visualizações da seção 7.
+6. Análise dos registros de cada equipamento pelo modelo de linguagem, com resumo para o gestor.
+7. Painel com as seis visualizações da seção 7.
 
 ### 9.2 Sequência de implementação
 
 | Etapa | Entrega | Depende de |
 |---|---|---|
-| 1 | Modelo de dados e conjunto de dados simulados | Seções 3.2.1 e 3.2.4 |
+| 1 | Tabelas do banco de dados e conjunto de dados simulados | Seções 3.2.1 e 3.2.4 |
 | 2 | Leitura, validação e base única | Etapa 1 |
 | 3 | Piora do indicador de cada equipamento, índice de saúde e classificação | Etapa 2 |
 | 4 | Risco de falha e regressão linear sobre as séries semanais | Etapa 3 |
 | 5 | Regras de priorização e fila | Etapas 3 e 4 |
-| 6 | Painel | Etapas 3, 4 e 5 |
-| 7 | Verificação com os exemplos deste documento | Todas |
+| 6 | Análise e cruzamento das informações pelo modelo de linguagem | Etapas 3, 4 e 5 |
+| 7 | Painel | Etapas 3 a 6 |
+| 8 | Verificação com os exemplos deste documento | Todas |
 
 A verificação utilizará os valores calculados neste documento como casos de teste. Os índices da seção 4.2, a fila da seção 6.5 e os coeficientes da seção 3.3.5 devem ser reproduzidos pelo programa.
 
@@ -684,8 +688,9 @@ A verificação utilizará os valores calculados neste documento como casos de t
 | Tecnologia | Uso | Motivo |
 |---|---|---|
 | Python 3 | Toda a lógica do sistema | Linguagem estudada no curso |
-| Biblioteca padrão do Python | Estruturas de dados, cálculos e leitura de arquivos | Mantém a solução simples e sem dependências para a lógica principal |
-| Arquivos JSON | Base de dados simulada | Representam diretamente listas e dicionários |
+| Bibliotecas de cálculo e de dados do Python | Médias, regressão linear e organização das tabelas de dados | Reduzem o código necessário e permitem conferir os cálculos manuais deste documento |
+| MySQL | Base única, com o cadastro, o histórico e os índices calculados | Banco de dados relacional, adequado à organização em tabelas da seção 3.2.4 e às consultas por equipamento, trecho e período |
+| Modelo de linguagem (LLM) | Análise e cruzamento das informações de cada equipamento, com resumo para o gestor | Interpreta textos de inspeções e ocorrências, que as regras numéricas não tratam |
 | Matplotlib | Gráficos de tendência e de comparação | Produz os gráficos exigidos no painel |
 
 ## 10. Critérios adotados e limitações
